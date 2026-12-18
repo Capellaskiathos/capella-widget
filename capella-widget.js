@@ -1,4 +1,4 @@
-/* CAPELLA | Σύγκριση τιμών - πλωτό widget (έκδοση 2)
+/* CAPELLA | Σύγκριση τιμών - πλωτό widget (έκδοση 4 - ίδιο σχέδιο σε υπολογιστή και κινητό)
    Για αλλαγή τιμών: μόνο το κομμάτι 01 | ΡΥΘΜΙΣΕΙΣ πιο κάτω. */
 (function () {
   if (document.getElementById('cpw-float')) return;
@@ -23,67 +23,65 @@
 
   /* 02 | Εμφάνιση */
   var CSS = [
-    '#cpw-float{--g:#435249;--gd:#2b3830;--gs:#53645b;--ink:#1f2523;--txt:#3a403d;--mut:#59625d;--sand:#f1f0ea;--sandl:#f8f7f3;--line:#dfe3e0;--gold:#c9ad78;--goldl:#e3cf9f;',
+    '#cpw-float{--g:#435249;--gd:#2b3830;--ink:#1f2523;--txt:#3a403d;--mut:#59625d;--sand:#f1f0ea;--line:#dfe3e0;--gold:#c9ad78;--goldl:#e3cf9f;',
     'position:fixed;right:24px;bottom:24px;z-index:9000;color:var(--ink);font-family:Lato,"Helvetica Neue",Arial,sans-serif;font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased;',
     'opacity:0;transform:translateY(14px);transition:opacity .45s ease,transform .45s ease}',
     '#cpw-float.is-visible{opacity:1;transform:none}',
     '#cpw-float *{box-sizing:border-box}',
     '#cpw-float button{font-family:inherit;margin:0}',
     '#cpw-float p{margin:0}',
-    /* ετικέτα */
-    '#cpw-float .cpw-pill{display:flex;align-items:center;gap:12px;min-height:54px;padding:10px 14px 10px 18px;border:0;border-left:4px solid var(--gold);border-radius:0;background:var(--gd);color:#fff;box-shadow:0 14px 34px rgba(20,30,25,.30);cursor:pointer;font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;transition:transform .2s ease,box-shadow .2s ease}',
-    '#cpw-float .cpw-pill:hover{transform:translateY(-2px);box-shadow:0 18px 40px rgba(20,30,25,.36)}',
-    '#cpw-float .cpw-pill b{color:var(--goldl);font-family:"Noto Serif",Georgia,serif;font-size:20px;font-weight:400;letter-spacing:0;text-transform:none}',
-    '#cpw-float .cpw-pill i{display:grid;place-items:center;width:26px;height:26px;border:1px solid rgba(255,255,255,.35);font-style:normal}',
-    '#cpw-float .cpw-pill svg{width:11px;height:11px;fill:none;stroke:#fff;stroke-width:2}',
-    '#cpw-float .cpw-short{display:none}',
     '#cpw-float[data-open="true"] .cpw-pill,#cpw-float[data-open="false"] .cpw-card{display:none}',
+    /* κλειστή μπάρα */
+    '#cpw-float .cpw-pill{display:flex;align-items:center;gap:10px;min-height:46px;padding:7px 7px 7px 18px;border:0;border-radius:999px;background:var(--gd);color:#fff;box-shadow:0 12px 30px rgba(20,30,25,.32);cursor:pointer;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;transition:transform .2s ease,box-shadow .2s ease}',
+    '#cpw-float .cpw-pill:hover{transform:translateY(-2px);box-shadow:0 16px 36px rgba(20,30,25,.38)}',
+    '#cpw-float .cpw-pill b{color:var(--goldl);font-family:"Noto Serif",Georgia,serif;font-size:20px;font-weight:400;letter-spacing:0;text-transform:none}',
+    '#cpw-float .cpw-pill i{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.14);font-style:normal}',
+    '#cpw-float .cpw-pill svg{width:11px;height:11px;fill:none;stroke:#fff;stroke-width:2}',
+    '#cpw-float .cpw-long,#cpw-float .cpw-eyebrow,#cpw-float .cpw-group,#cpw-float .cpw-row.cpw-row--direct,#cpw-float .cpw-best-sub,#cpw-float .cpw-badge,#cpw-float a.cpw-join{display:none}',
     /* κάρτα */
-    '#cpw-float .cpw-card{width:368px;max-height:calc(100vh - 48px);overflow-y:auto;background:#fff;box-shadow:0 24px 60px rgba(20,30,25,.30);overflow:hidden}',
-    '#cpw-float .cpw-head{position:relative;padding:22px 24px 20px;background:var(--gd);color:#fff}',
-    '#cpw-float .cpw-eyebrow{display:flex;align-items:center;gap:8px;color:var(--goldl);font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}',
-    '#cpw-float .cpw-eyebrow:before{content:"";width:18px;height:1px;background:var(--gold)}',
-    '#cpw-float .cpw-title{margin-top:10px;font-family:"Noto Serif",Georgia,serif;font-size:22px;font-weight:400;line-height:1.2;color:#fff}',
-    '#cpw-float .cpw-big{display:block;margin-top:2px;color:var(--goldl);font-family:"Noto Serif",Georgia,serif;font-size:44px;line-height:1.05}',
-    '#cpw-float .cpw-big small{margin-left:8px;color:#d9dfdb;font-family:Lato,Arial,sans-serif;font-size:13px;letter-spacing:.02em}',
-    '#cpw-float .cpw-close{position:absolute;top:12px;right:12px;width:36px;height:36px;padding:0;border:0;background:transparent;color:#d9dfdb;cursor:pointer;font-size:24px;line-height:1}',
+    '#cpw-float .cpw-card{width:340px;max-height:calc(100vh - 48px);overflow-y:auto;border-radius:18px;background:#fff;box-shadow:0 20px 50px rgba(20,30,25,.32)}',
+    '#cpw-float .cpw-head{position:relative;padding:18px 52px 16px 20px;background:var(--gd);color:#fff}',
+    '#cpw-float .cpw-title{font-family:"Noto Serif",Georgia,serif;font-size:18px;font-weight:400;line-height:1.2;color:#fff}',
+    '#cpw-float .cpw-big{display:block;margin-top:3px;color:var(--goldl);font-family:"Noto Serif",Georgia,serif;font-size:36px;line-height:1.05}',
+    '#cpw-float .cpw-big small{margin-left:8px;color:#d9dfdb;font-family:Lato,Arial,sans-serif;font-size:13px}',
+    '#cpw-float .cpw-close{position:absolute;top:10px;right:10px;width:38px;height:38px;padding:0;border:0;background:transparent;color:#d9dfdb;cursor:pointer;font-size:24px;line-height:1}',
     '#cpw-float .cpw-close:hover{color:#fff}',
     '#cpw-float .cpw-tabs{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line)}',
-    '#cpw-float .cpw-tab{min-height:46px;padding:8px 6px;border:0;border-bottom:3px solid transparent;background:#fff;color:var(--mut);cursor:pointer;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}',
+    '#cpw-float .cpw-tab{min-height:42px;padding:8px 6px;border:0;border-bottom:3px solid transparent;background:#fff;color:var(--mut);cursor:pointer;font-size:11.5px;font-weight:700;letter-spacing:.05em;line-height:1.2;text-transform:uppercase}',
     '#cpw-float .cpw-tab[aria-selected="true"]{border-bottom-color:var(--g);color:var(--g)}',
-    '#cpw-float .cpw-body{padding:16px 24px 0}',
-    '#cpw-float .cpw-meta{color:var(--txt);font-size:13px}',
+    '#cpw-float .cpw-body{padding:12px 20px 0}',
+    '#cpw-float .cpw-meta{color:var(--txt);font-size:12.5px}',
     '#cpw-float .cpw-meta strong{color:var(--ink)}',
-    '#cpw-float .cpw-group{margin-top:14px;color:var(--mut);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}',
-    '#cpw-float .cpw-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);color:var(--txt);font-size:16px}',
+    '#cpw-float .cpw-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);color:var(--txt);font-size:15.5px}',
     '#cpw-float .cpw-row .cpw-p{color:var(--ink);font-size:17px;font-weight:700;font-variant-numeric:tabular-nums}',
-    '#cpw-float .cpw-row--direct{border-bottom:0}',
-    '#cpw-float .cpw-best{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:2px -24px 0;padding:14px 24px;background:var(--sand);border-left:5px solid var(--g)}',
-    '#cpw-float .cpw-best-l{display:grid;gap:2px}',
-    '#cpw-float .cpw-best-name{color:var(--g);font-size:17px;font-weight:700}',
-    '#cpw-float .cpw-best-sub{color:var(--txt);font-size:12px}',
-    '#cpw-float .cpw-badge{justify-self:start;margin-bottom:3px;padding:3px 7px;background:var(--gold);color:var(--gd);font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}',
-    '#cpw-float .cpw-best-p{color:var(--g);font-family:"Noto Serif",Georgia,serif;font-size:34px;line-height:1;font-variant-numeric:tabular-nums}',
-    '#cpw-float a.cpw-book{display:flex;min-height:54px;margin:18px 24px 0;align-items:center;justify-content:center;gap:10px;border:0;background:var(--g);color:#fff!important;font-size:14px;font-weight:700;letter-spacing:.08em;text-decoration:none!important;text-transform:uppercase;transition:background .2s ease}',
+    '#cpw-float .cpw-best{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:5px -20px 0;padding:11px 20px;background:var(--sand);border-left:4px solid var(--g)}',
+    '#cpw-float .cpw-best-name{color:var(--g);font-size:15px;font-weight:700;line-height:1.25}',
+    '#cpw-float .cpw-best-p{color:var(--g);font-family:"Noto Serif",Georgia,serif;font-size:28px;line-height:1;font-variant-numeric:tabular-nums}',
+    '#cpw-float a.cpw-book{display:flex;min-height:50px;margin:14px 20px 18px;align-items:center;justify-content:center;gap:10px;border-radius:10px;background:var(--g);color:#fff!important;font-size:13px;font-weight:700;letter-spacing:.07em;text-decoration:none!important;text-transform:uppercase;transition:background .2s ease}',
     '#cpw-float a.cpw-book:hover{background:var(--gd)}',
     '#cpw-float a.cpw-book span{color:var(--goldl);font-size:18px;line-height:1}',
-    '#cpw-float a.cpw-join{display:block;margin:12px 24px 0;color:var(--g)!important;font-size:13px;font-weight:700;text-align:center;text-decoration:underline;text-underline-offset:3px}',
-    '#cpw-float .cpw-note{margin:12px 24px 0;padding-bottom:18px;color:var(--mut);font-size:11px;line-height:1.45}',
     '#cpw-float :is(button,a):focus-visible{outline:2px solid var(--gold);outline-offset:2px}',
-    /* κινητό */
+    /* κινητό: ίδιο σχέδιο, μικρότερο */
     '@media (max-width:620px){',
     '#cpw-float{right:12px;bottom:12px}',
-    '#cpw-float .cpw-pill{min-height:44px;gap:8px;padding:7px 10px 7px 12px;border-left-width:3px;font-size:10.5px;letter-spacing:.07em;box-shadow:0 8px 22px rgba(20,30,25,.30)}',
+    '#cpw-float .cpw-pill{min-height:40px;gap:8px;padding:6px 6px 6px 14px;font-size:10.5px;letter-spacing:.07em;box-shadow:0 8px 22px rgba(20,30,25,.30)}',
     '#cpw-float .cpw-pill b{font-size:17px}',
-    '#cpw-float .cpw-pill i{width:22px;height:22px}',
-    '#cpw-float .cpw-long{display:none}#cpw-float .cpw-short{display:inline}',
-    '#cpw-float[data-open="true"]{right:0;bottom:0;left:0}',
-    '#cpw-float .cpw-card{width:100%;max-height:88vh;overflow:auto;box-shadow:0 -12px 36px rgba(20,30,25,.30)}',
-    '#cpw-float .cpw-head{padding:18px 20px 16px}',
-    '#cpw-float .cpw-big{font-size:38px}',
-    '#cpw-float .cpw-body{padding:14px 20px 0}',
-    '#cpw-float .cpw-best{margin:2px -20px 0;padding:12px 20px}',
-    '#cpw-float a.cpw-book,#cpw-float a.cpw-join,#cpw-float .cpw-note{margin-left:20px;margin-right:20px}',
+    '#cpw-float .cpw-pill i{width:28px;height:28px}',
+    '#cpw-float .cpw-card{width:70vw;min-width:262px;max-width:320px;max-height:none;border-radius:16px;box-shadow:0 16px 40px rgba(20,30,25,.34)}',
+    '#cpw-float .cpw-head{padding:14px 44px 12px 16px}',
+    '#cpw-float .cpw-title{font-size:15px}',
+    '#cpw-float .cpw-big{margin-top:2px;font-size:28px}',
+    '#cpw-float .cpw-big small{margin-left:6px;font-size:11px}',
+    '#cpw-float .cpw-close{top:6px;right:6px;width:34px;height:34px;font-size:22px}',
+    '#cpw-float .cpw-tab{min-height:36px;padding:6px 3px;font-size:9.5px;letter-spacing:.02em}',
+    '#cpw-float .cpw-body{padding:8px 16px 0}',
+    '#cpw-float .cpw-meta{font-size:11px}',
+    '#cpw-float .cpw-row{padding:6px 0;font-size:14px}',
+    '#cpw-float .cpw-row .cpw-p{font-size:15px}',
+    '#cpw-float .cpw-best{margin:4px -16px 0;padding:9px 16px}',
+    '#cpw-float .cpw-best-name{font-size:13px}',
+    '#cpw-float .cpw-best-p{font-size:23px}',
+    '#cpw-float a.cpw-book{min-height:44px;margin:12px 16px 14px;border-radius:8px;font-size:12px;letter-spacing:.06em}',
     '}',
     '@media (prefers-reduced-motion:reduce){#cpw-float,#cpw-float *{transition:none!important}}'
   ].join('\n');
@@ -93,32 +91,28 @@
   var TXT = {
     en: { loc:'en-GB', engine:'en_US', home:'', eyebrow:'Official website', title:'Book direct and save',
           vs:'vs. {o}', pill:'Book direct & save up to', pillShort:'Save up to',
-          meta:'<strong>7 nights</strong> · {d} · 2 adults<br>{r} · non-refundable rate',
+          meta:'<strong>7 nights</strong> · {d} · 2 adults',
           ota:'On booking sites', own:'On our website', direct:'Direct rate', best:'Best price',
           member:'Member Rate', memberSub:'Free sign-up · extra 5% off',
-          book:'Book direct now', join:'Join Members Club, it’s free', close:'Close', open:'Show price comparison',
-          note:'Prices for the stay shown, as listed on each site on {u}. Booking.com and Expedia prices include their member discounts.' },
+          book:'Book direct now', join:'Join Members Club, it’s free', close:'Close', open:'Show price comparison', },
     el: { loc:'el-GR', engine:'el', home:'el/', eyebrow:'Επίσημη ιστοσελίδα', title:'Κλείστε απευθείας και κερδίστε',
           vs:'έναντι {o}', pill:'Απευθείας κράτηση, κερδίζετε έως', pillShort:'Κερδίστε έως',
-          meta:'<strong>7 νύχτες</strong> · {d} · 2 ενήλικες<br>{r} · μη επιστρεπτέα τιμή',
+          meta:'<strong>7 νύχτες</strong> · {d} · 2 ενήλικες',
           ota:'Στις πλατφόρμες', own:'Στο site μας', direct:'Απευθείας τιμή', best:'Καλύτερη τιμή',
           member:'Τιμή μέλους', memberSub:'Δωρεάν εγγραφή · επιπλέον 5% έκπτωση',
-          book:'Κράτηση απευθείας', join:'Γίνετε μέλος δωρεάν', close:'Κλείσιμο', open:'Σύγκριση τιμών',
-          note:'Τιμές για τη διαμονή που αναγράφεται, όπως εμφανίζονταν σε κάθε κανάλι στις {u}. Οι τιμές Booking.com και Expedia περιλαμβάνουν τις εκπτώσεις μελών τους.' },
+          book:'Κράτηση απευθείας', join:'Γίνετε μέλος δωρεάν', close:'Κλείσιμο', open:'Σύγκριση τιμών', },
     it: { loc:'it-IT', engine:'it', home:'it/', eyebrow:'Sito ufficiale', title:'Prenota diretto e risparmia',
           vs:'rispetto a {o}', pill:'Prenota diretto, risparmi fino a', pillShort:'Risparmi fino a',
-          meta:'<strong>7 notti</strong> · {d} · 2 adulti<br>{r} · tariffa non rimborsabile',
+          meta:'<strong>7 notti</strong> · {d} · 2 adulti',
           ota:'Sui portali di prenotazione', own:'Sul nostro sito', direct:'Tariffa diretta', best:'Miglior prezzo',
           member:'Tariffa membri', memberSub:'Iscrizione gratuita · 5% di sconto in più',
-          book:'Prenota diretto ora', join:'Iscriviti gratis al Members Club', close:'Chiudi', open:'Confronto prezzi',
-          note:'Prezzi per il soggiorno indicato, come pubblicati su ciascun sito il {u}. I prezzi di Booking.com ed Expedia includono i loro sconti per i membri.' },
+          book:'Prenota diretto ora', join:'Iscriviti gratis al Members Club', close:'Chiudi', open:'Confronto prezzi', },
     de: { loc:'de-DE', engine:'de', home:'de/', eyebrow:'Offizielle Website', title:'Direkt buchen und sparen',
           vs:'gegenüber {o}', pill:'Direkt buchen, bis zu', pillShort:'Sparen bis',
-          meta:'<strong>7 Nächte</strong> · {d} · 2 Erwachsene<br>{r} · nicht erstattbarer Tarif',
+          meta:'<strong>7 Nächte</strong> · {d} · 2 Erwachsene',
           ota:'Bei Buchungsportalen', own:'Auf unserer Website', direct:'Direktpreis', best:'Bestpreis',
           member:'Mitgliederpreis', memberSub:'Kostenlose Anmeldung · zusätzlich 5% Rabatt',
-          book:'Jetzt direkt buchen', join:'Kostenlos Mitglied werden', close:'Schließen', open:'Preisvergleich',
-          note:'Preise für den angegebenen Aufenthalt, wie am {u} auf der jeweiligen Website angezeigt. Die Preise von Booking.com und Expedia enthalten deren Mitgliederrabatte.' }
+          book:'Jetzt direkt buchen', join:'Kostenlos Mitglied werden', close:'Schließen', open:'Preisvergleich', }
   };
   var t = TXT[lang] || TXT.en;
 
@@ -152,7 +146,6 @@
       '<div class="cpw-body"></div>' +
       '<a class="cpw-book" href="' + bookHref + '">' + t.book + ' <span aria-hidden="true">→</span></a>' +
       '<a class="cpw-join" href="' + joinHref + '">' + t.join + '</a>' +
-      '<p class="cpw-note">' + t.note.replace('{u}', updTxt) + '</p>' +
     '</div>';
 
   function row(cls, l, p) { return '<div class="cpw-row ' + cls + '"><span>' + l + '</span><span class="cpw-p">' + eur(p) + '</span></div>'; }
@@ -161,11 +154,11 @@
     box.querySelectorAll('.cpw-tab').forEach(function (b) { b.setAttribute('aria-selected', String(+b.dataset.i === i)); });
     box.querySelector('.cpw-big').innerHTML = eur(p.save) + '<small>' + t.vs.replace('{o}', p.vs) + '</small>';
     box.querySelector('.cpw-body').innerHTML =
-      '<p class="cpw-meta">' + t.meta.replace('{d}', dateTxt).replace('{r}', s.room) + '</p>' +
+      '<p class="cpw-meta">' + t.meta.replace('{d}', dateTxt) + '</p>' +
       '<p class="cpw-group">' + t.ota + '</p>' + row('', 'Booking.com', p.booking) + row('', 'Expedia', p.expedia) +
       '<p class="cpw-group">' + t.own + '</p>' + row('cpw-row--direct', t.direct, p.direct) +
       '<div class="cpw-best"><div class="cpw-best-l"><span class="cpw-badge">' + t.best + '</span>' +
-        '<span class="cpw-best-name">' + t.member + '</span><span class="cpw-best-sub">' + t.memberSub + '</span></div>' +
+        '<span class="cpw-best-name">Capella · ' + t.member + '</span><span class="cpw-best-sub">' + t.memberSub + '</span></div>' +
         '<span class="cpw-best-p">' + eur(p.member) + '</span></div>';
   }
 
